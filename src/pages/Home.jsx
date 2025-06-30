@@ -12,7 +12,7 @@ const mockFeaturedProducts = [
     originalPrice: 29.99,
     discount: 17,
     category: 'Base Chemicals',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/3/3b/Sodium-hydroxide-pellets.jpg',
+    image: 'https://images.fineartamerica.com/images-medium-large/2-sodium-hydroxide-andrew-lambert-photography.jpg',
     inStock: true,
     hazardLevel: 'high'
   },
@@ -24,7 +24,7 @@ const mockFeaturedProducts = [
     originalPrice: 89.99,
     discount: 0,
     category: 'Lab Equipment',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/6/6b/Laboratory_Glassware.jpg',
+    image: 'https://cdnb.artstation.com/p/marketplace/presentation_assets/000/712/265/large/file.jpg?1612610535',
     inStock: true,
     hazardLevel: 'low'
   },
@@ -36,7 +36,7 @@ const mockFeaturedProducts = [
     originalPrice: 39.99,
     discount: 19,
     category: 'Acids',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/2/2a/Hydrochloric_acid_30_percent.jpg',
+    image: 'https://www.carolina.com/images/product/large/867790.jpg',
     inStock: true,
     hazardLevel: 'high'
   },
@@ -48,7 +48,7 @@ const mockFeaturedProducts = [
     originalPrice: 119.99,
     discount: 0,
     category: 'Instruments',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/7/7e/PH_meter_in_use.jpg',
+    image: 'https://5.imimg.com/data5/UH/MR/JJ/SELLER-9058444/digital-ph-meter.jpg',
     inStock: true,
     hazardLevel: 'low'
   }
@@ -60,28 +60,28 @@ const categories = [
     name: 'Acids & Bases',
     description: 'Foundation chemicals for laboratories and industries',
     icon: 'flask',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/7/7c/PH_Scale.png',
+    image: 'https://media.geeksforgeeks.org/wp-content/uploads/20230129114326/Acids-Bases-and-Salts-(1)-768.png',
   },
   {
     id: 2,
     name: 'Lab Equipment',
     description: 'Precision tools for scientific research',
     icon: 'tools',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/6/6b/Laboratory_Glassware.jpg',
+    image: 'https://urduesl.com/wp-content/uploads/2023/08/common-laboratory-equipment.webp',
   },
   {
     id: 3,
     name: 'Safety Gear',
     description: 'Protection for handling hazardous materials',
     icon: 'shield',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/2/2e/Lab_safety_glasses_and_gloves.jpg',
+    image: 'https://cdn.safetyskills.com/wp-content/uploads/2018/04/14083512/AdobeStock_59227359.jpeg',
   },
   {
     id: 4,
     name: 'Solvents',
     description: 'Pure solvents for various applications',
     icon: 'droplet',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/2/2e/Acetone-2D-skeletal.png',
+    image: 'https://extractiongradesolvents.com/wp-content/uploads/2022/01/organic-solvents-what-are-they.png',
   }
 ];
 
@@ -124,7 +124,7 @@ const Home = () => {
             </div>
             <div className="col-lg-6 d-none d-lg-block">
               <img 
-                src="https://images.unsplash.com/photo-1555949258-eb67b1ef0df0?auto=format&fit=crop&w=800&q=80" 
+                src="https://www.nationallaboratorysales.com/wp-content/uploads/2023/04/Chemical-Shelf.png" 
                 alt="Laboratory Equipment" 
                 className="img-fluid rounded shadow"
               />

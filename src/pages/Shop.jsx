@@ -1,114 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { mockProducts } from '../data/mockData';
 import ProductCard from '../components/products/ProductCard';
-
-// Mock data for demo purposes
-const mockProducts = [
-  {
-    id: 1,
-    name: 'Sodium Hydroxide',
-    description: 'High purity sodium hydroxide (NaOH) pellets, 99% pure. Used in soap making, cleaning agents, and pH adjustment.',
-    price: 24.99,
-    originalPrice: 29.99,
-    discount: 17,
-    category: 'Base Chemicals',
-    brand: 'ChemPure',
-    image: 'https://i.ibb.co/jTQfBvS/sodium-hydroxide.jpg',
-    inStock: true,
-    hazardLevel: 'high'
-  },
-  {
-    id: 2,
-    name: 'Laboratory Glassware Set',
-    description: 'Complete set of borosilicate glass beakers, flasks, and cylinders for precision laboratory work.',
-    price: 89.99,
-    originalPrice: 89.99,
-    discount: 0,
-    category: 'Lab Equipment',
-    brand: 'LabMaster',
-    image: 'https://i.ibb.co/6NhjgY8/lab-glassware.jpg',
-    inStock: true,
-    hazardLevel: 'low'
-  },
-  {
-    id: 3,
-    name: 'Hydrochloric Acid',
-    description: 'Reagent grade HCl solution (37%). For industrial cleaning, pH adjustment, and laboratory applications.',
-    price: 32.50,
-    originalPrice: 39.99,
-    discount: 19,
-    category: 'Acids',
-    brand: 'ChemPure',
-    image: 'https://i.ibb.co/G2wKRvJ/hydrochloric-acid.jpg',
-    inStock: true,
-    hazardLevel: 'high'
-  },
-  {
-    id: 4,
-    name: 'Digital pH Meter',
-    description: 'Professional grade digital pH meter with automatic calibration. Range: 0-14 pH with ±0.01 accuracy.',
-    price: 119.99,
-    originalPrice: 119.99,
-    discount: 0,
-    category: 'Instruments',
-    brand: 'LabTech',
-    image: 'https://i.ibb.co/7jWqXYS/ph-meter.jpg',
-    inStock: true,
-    hazardLevel: 'low'
-  },
-  {
-    id: 5,
-    name: 'Safety Goggles',
-    description: 'Chemical splash resistant safety goggles with anti-fog coating. Provides full eye protection in laboratory environments.',
-    price: 18.99,
-    originalPrice: 24.99,
-    discount: 24,
-    category: 'Safety Gear',
-    brand: 'SafetyFirst',
-    image: 'https://i.ibb.co/qFSZP3b/safety-goggles.jpg',
-    inStock: true,
-    hazardLevel: 'low'
-  },
-  {
-    id: 6,
-    name: 'Methanol',
-    description: 'HPLC grade methanol (CH₃OH), 99.9% pure. For chromatography, cleaning, and solvent applications.',
-    price: 42.99,
-    originalPrice: 42.99,
-    discount: 0,
-    category: 'Solvents',
-    brand: 'ChemPure',
-    image: 'https://i.ibb.co/gRdvNLH/methanol.jpg',
-    inStock: false,
-    hazardLevel: 'medium'
-  },
-  {
-    id: 7,
-    name: 'Laboratory Coat',
-    description: 'Chemical resistant lab coat made from 100% cotton with snap buttons and knitted cuffs.',
-    price: 34.99,
-    originalPrice: 39.99,
-    discount: 13,
-    category: 'Safety Gear',
-    brand: 'SafetyFirst',
-    image: 'https://i.ibb.co/FWxDTBq/lab-coat.jpg',
-    inStock: true,
-    hazardLevel: 'low'
-  },
-  {
-    id: 8,
-    name: 'Sulfuric Acid',
-    description: 'ACS grade sulfuric acid (H₂SO₄), 95-98% concentration. For battery applications and laboratory use.',
-    price: 36.50,
-    originalPrice: 36.50,
-    discount: 0,
-    category: 'Acids',
-    brand: 'ChemPure',
-    image: 'https://i.ibb.co/SmPb2BQ/sulfuric-acid.jpg',
-    inStock: true,
-    hazardLevel: 'high'
-  }
-];
 
 const categories = [
   'All Categories', 'Acids', 'Base Chemicals', 'Solvents', 
@@ -119,7 +12,7 @@ const brands = ['All Brands', 'ChemPure', 'LabMaster', 'LabTech', 'SafetyFirst']
 
 const Shop = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [products, setProducts] = useState([]);
+  const [products, setProducts] = useState([...mockProducts]);
   const [filteredProducts, setFilteredProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   

@@ -1,4 +1,3 @@
-// Mock data for the chemical shop e-commerce website
 export const mockProducts = [
   {
     id: 1,
@@ -9,7 +8,7 @@ export const mockProducts = [
     discount: 17,
     category: 'Base Chemicals',
     brand: 'ChemPure',
-    image: 'https://images.pexels.com/photos/3735715/pexels-photo-3735715.jpeg',
+    image: 'https://bienxanhtd.com/images/products/IMG_7340.JPG',
     inStock: true,
     hazardLevel: 'high'
   },
@@ -22,7 +21,7 @@ export const mockProducts = [
     discount: 0,
     category: 'Lab Equipment',
     brand: 'LabMaster',
-    image: 'https://images.pexels.com/photos/11811080/pexels-photo-11811080.jpeg',
+    image: 'https://d2qc09rl1gfuof.cloudfront.net/product/SYZLSB24-40-32PCS/distillation-kit-m100-1.2.jpg',
     inStock: true,
     hazardLevel: 'low'
   },
@@ -35,7 +34,7 @@ export const mockProducts = [
     discount: 19,
     category: 'Acids',
     brand: 'ChemPure',
-    image: 'https://images.pexels.com/photos/3735716/pexels-photo-3735716.jpeg',
+    image: 'https://d2cbg94ubxgsnp.cloudfront.net/Pictures/2000xAny/2/5/8/144258_shutterstock_1320679391.jpg',
     inStock: true,
     hazardLevel: 'high'
   },
@@ -48,7 +47,7 @@ export const mockProducts = [
     discount: 0,
     category: 'Instruments',
     brand: 'LabTech',
-    image: 'https://images.pexels.com/photos/3735717/pexels-photo-3735717.jpeg',
+    image: 'https://labjunction.in/wp-content/uploads/2021/06/Untitled-design-44.png',
     inStock: true,
     hazardLevel: 'low'
   },
@@ -61,7 +60,7 @@ export const mockProducts = [
     discount: 24,
     category: 'Safety Gear',
     brand: 'SafetyFirst',
-    image: 'https://images.pexels.com/photos/11811080/pexels-photo-11811080.jpeg',
+    image: 'https://supplycentre.oxfam.org.uk/wp-content/uploads/2021/05/safety-goggles-773-p.jpg',
     inStock: true,
     hazardLevel: 'low'
   },
@@ -74,7 +73,7 @@ export const mockProducts = [
     discount: 0,
     category: 'Solvents',
     brand: 'ChemPure',
-    image: 'https://images.pexels.com/photos/11811080/pexels-photo-11811080.jpeg',
+    image: 'https://www.southernlabware.com/media/catalog/product/cache/d31df7fa3080bff44e13fcb361438faf/l/c/lcms-methanol-4l_2.jpg',
     inStock: false,
     hazardLevel: 'medium'
   },
@@ -87,7 +86,7 @@ export const mockProducts = [
     discount: 13,
     category: 'Safety Gear',
     brand: 'SafetyFirst',
-    image: 'https://images.pexels.com/photos/8442607/pexels-photo-8442607.jpeg',
+    image: 'https://www.redkap.com/dw/image/v2/BDCD_PRD/on/demandware.static/-/Sites-redkap-master-catalog/default/dwfd3d9a20/5080/PS_RK_5080WH_F.png?sw=1600',
     inStock: true,
     hazardLevel: 'low'
   },
@@ -100,7 +99,7 @@ export const mockProducts = [
     discount: 0,
     category: 'Acids',
     brand: 'ChemPure',
-    image: 'https://images.pexels.com/photos/5842123/pexels-photo-5842123.jpeg',
+    image: 'https://5.imimg.com/data5/SELLER/Default/2020/12/CN/GS/YQ/10088163/sulphuric-acid.jpg',
     inStock: true,
     hazardLevel: 'high'
   },
@@ -113,7 +112,7 @@ export const mockProducts = [
     discount: 17,
     category: 'Safety Gear',
     brand: 'SafetyFirst',
-    image: 'https://images.pexels.com/photos/8413088/pexels-photo-8413088.jpeg',
+    image: 'https://i5.walmartimages.com/asr/87470c22-5627-4125-8a1f-5e8053964cdd.b26c4038343b3760cdaf098a75d6b305.jpeg',
     inStock: true,
     hazardLevel: 'low'
   },
@@ -126,7 +125,7 @@ export const mockProducts = [
     discount: 17,
     category: 'Lab Equipment',
     brand: 'LabTech',
-    image: 'https://images.pexels.com/photos/3735717/pexels-photo-3735717.jpeg',
+    image: 'https://m.media-amazon.com/images/I/61ZsCQ5CSeL._SL1500_.jpg',
     inStock: true,
     hazardLevel: 'low'
   },
@@ -139,7 +138,7 @@ export const mockProducts = [
     discount: 0,
     category: 'Solvents',
     brand: 'ChemPure',
-    image: 'https://images.pexels.com/photos/5842140/pexels-photo-5842140.jpeg',
+    image: 'https://images.freeimages.com/images/large-previews/3ee/acetone-1424301.jpg',
     inStock: true,
     hazardLevel: 'medium'
   },
@@ -152,7 +151,8 @@ export const mockProducts = [
     discount: 0,
     category: 'Base Chemicals',
     brand: 'ChemPure',
-    image: 'https://images.pexels.com/photos/3735715/pexels-photo-3735715.jpeg',
+    image: 'https://www.mcguff.com/content/images/thumbs/0015209_potassium-chloride-2meqml-sdv-preservative-free-20ml-vial.jpeg',
+
     inStock: true,
     hazardLevel: 'low'
   }
@@ -163,4 +163,4 @@ export const categories = [
   'Lab Equipment', 'Instruments', 'Safety Gear'
 ];
 
-export const brands = ['All Brands', 'ChemPure', 'LabMaster', 'LabTech', 'SafetyFirst']; 
+export const brands = ['All Brands', 'ChemPure', 'LabMaster', 'LabTech', 'SafetyFirst'];
