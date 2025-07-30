@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import ProductCard from '../components/products/ProductCard';
+import { getProducts as fetchapiProducts } from '../services/apiService';
 
 // Mock data for demo purposes
 const mockFeaturedProducts = [
@@ -87,20 +88,36 @@ const categories = [
 
 const Home = () => {
   const [featuredProducts, setFeaturedProducts] = useState([]);
+  const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    fetchProducts1();
     // In a real app, this would be an API call
     const fetchProducts = () => {
       setLoading(true);
-      setTimeout(() => {
+     
         setFeaturedProducts(mockFeaturedProducts);
         setLoading(false);
-      }, 800); // Simulated delay for loading state demo
     };
 
     fetchProducts();
   }, []);
+
+  const fetchProducts1 = async () => {
+    try {
+      setLoading(true);
+      const products = await fetchapiProducts();
+      console.log(JSON.stringify(products));
+      setProducts(products);
+      setLoading(false);
+      const featuredProducts = products.filter((product) => product.featured_product);
+      setFeaturedProducts(featuredProducts);
+    } catch (error) {
+      console.error('Error fetching products:', error);
+      setLoading(false);
+    }
+  };
 
   return (
     <div>

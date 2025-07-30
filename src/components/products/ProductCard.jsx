@@ -62,7 +62,6 @@ const ProductCard = ({ product }) => {
             <span className="badge bg-secondary">Out of Stock</span>
           )}
         </div>
-
         <p className="card-text text-muted small mb-2">
           {product.category}
         </p>
@@ -75,22 +74,27 @@ const ProductCard = ({ product }) => {
         
         <div className="mt-auto">
           <div className="d-flex justify-content-between align-items-center">
+
             <div>
               {product.discount > 0 ? (
                 <div>
-                  <span className="text-muted text-decoration-line-through me-2">
-                    ${product.originalPrice.toFixed(2)}
+                   <span className="text-muted text-decoration-line-through me-2">
+                    ${product.original_price}
                   </span>
                   <span className="fw-bold fs-5 text-danger">
-                    ${product.price.toFixed(2)}
-                  </span>
+                    ${product.price}
+                  </span> 
                 </div>
               ) : (
                 <span className="fw-bold fs-5">
-                  ${product.price.toFixed(2)}
+                  ${product.price}
                 </span>
               )}
             </div>
+
+
+
+
             <button 
               className={`btn ${addingToCart ? 'btn-success' : 'btn-outline-primary'}`}
               onClick={handleAddToCart}
