@@ -4,7 +4,7 @@ import endpoints from './api/endpoints.js';
 import { get, post, patch } from './api/method.js';
 
 // Products
-export const getProducts = () => get(endpoints.products);
+export const getProducts = (data) => get(endpoints.products, data);
 export const getProductById = (id) => get(endpoints.productById(id));
 export const createProduct = (data) => post(endpoints.products, data);
 export const updateProduct = (id, data) => patch(endpoints.productById(id), data);

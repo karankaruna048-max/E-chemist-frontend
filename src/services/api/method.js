@@ -4,8 +4,10 @@ const headers = {
     'Content-Type': 'application/json',
   };
   
-  export async function get(endpoint) {
-    const response = await fetch(endpoint, {
+  export async function get(endpoint, queryParams = {}) {
+    const url = new URL(endpoint);
+    Object.keys(queryParams).forEach(key => url.searchParams.append(key, queryParams[key]));
+    const response = await fetch(url, {
       method: 'GET',
       headers,
     });

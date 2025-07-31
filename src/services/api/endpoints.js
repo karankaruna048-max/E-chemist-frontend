@@ -4,13 +4,13 @@ const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/'; // fallback to '/' if
 
 const endpoints = {
   products: `${BASE_URL}products/`,
-  productById: (id) => `${BASE_URL}product/${id}`,
+  productById: (slug) => `${BASE_URL}product/${slug}`,
 
-  brands: `${BASE_URL}brand/`,
-  brandById: (id) => `${BASE_URL}brand/${id}`,
+  brands: `${BASE_URL}brands/`,
+  brandById: (slug) => `${BASE_URL}brand/${slug}`,
 
   categories: `${BASE_URL}categories/`,
-  categoryById: (id) => `${BASE_URL}categories/${id}`,
+  categoryById: (slug) => `${BASE_URL}categories/${slug}`,
 };
 
 export default endpoints;

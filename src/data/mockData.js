@@ -6,7 +6,7 @@ export const mockProducts = [
     price: 24.99,
     originalPrice: 29.99,
     discount: 17,
-    category: 'Base Chemicals',
+    category: 'Bases',
     brand: 'ChemPure',
     image: 'https://bienxanhtd.com/images/products/IMG_7340.JPG',
     inStock: true,
@@ -149,7 +149,7 @@ export const mockProducts = [
     price: 22.50,
     originalPrice: 22.50,
     discount: 0,
-    category: 'Base Chemicals',
+    category: 'Bases',
     brand: 'ChemPure',
     image: 'https://www.mcguff.com/content/images/thumbs/0015209_potassium-chloride-2meqml-sdv-preservative-free-20ml-vial.jpeg',
 
@@ -159,7 +159,7 @@ export const mockProducts = [
 ];
 
 export const categories = [
-  'All Categories', 'Acids', 'Base Chemicals', 'Solvents', 
+  'All Categories', 'Acids', 'Bases', 'Solvents', 
   'Lab Equipment', 'Instruments', 'Safety Gear'
 ];
 

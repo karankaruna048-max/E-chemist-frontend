@@ -1,22 +1,19 @@
 import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { mockProducts } from '../data/mockData';
+import { getProducts ,getBrands,getCategories } from '../services/apiService';
 import ProductCard from '../components/products/ProductCard';
 
-const categories = [
-  'All Categories', 'Acids', 'Base Chemicals', 'Solvents', 
-  'Lab Equipment', 'Instruments', 'Safety Gear'
-];
-
-const brands = ['All Brands', 'ChemPure', 'LabMaster', 'LabTech', 'SafetyFirst'];
 
 const Shop = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [products, setProducts] = useState([...mockProducts]);
+  const [products, setProducts] = useState([]);
+  const [brands, setBrands] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [filteredProducts, setFilteredProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   
   // Filter states
+
   const [selectedCategory, setSelectedCategory] = useState('All Categories');
   const [selectedBrand, setSelectedBrand] = useState('All Brands');
   const [priceRange, setPriceRange] = useState([0, 200]);
@@ -42,17 +39,31 @@ const Shop = () => {
 
   // Fetch products (mocked)
   useEffect(() => {
-    const fetchProducts = () => {
-      setLoading(true);
-      // Simulate API call
-      setTimeout(() => {
-        setProducts(mockProducts);
-        setLoading(false);
-      }, 800);
-    };
-
+    fetchCategories();
+    fetchBrands();
     fetchProducts();
   }, []);
+
+  const fetchBrands = async () => {
+    setLoading(true);
+    const brands = await getBrands();
+    setBrands(brands);
+    setLoading(false);
+  };
+
+  const fetchCategories = async () => {
+    setLoading(true);
+    const categories = await getCategories();
+    setCategories(categories);
+    setLoading(false);
+  };
+
+    const fetchProducts = async () => {
+      setLoading(true);
+      const products = await getProducts();
+      setProducts(products);
+      setLoading(false);
+    };
 
   // Apply filters and sorting
   useEffect(() => {
@@ -247,15 +258,20 @@ const Shop = () => {
               <div className="mb-4">
                 <h6>Categories</h6>
                 <div className="list-group list-group-flush">
+                  <button
+                    key="all-categories"
+                    className={`list-group-item list-group-item-action ${selectedCategory === 'All Categories' ? 'active' : ''}`}
+                    onClick={() => handleCategoryChange('All Categories')}
+                  >
+                    All Categories
+                  </button>
                   {categories.map(category => (
                     <button
-                      key={category}
-                      className={`list-group-item list-group-item-action ${
-                        selectedCategory === category ? 'active' : ''
-                      }`}
-                      onClick={() => handleCategoryChange(category)}
+                      key={category.slug || category.id || category.name}
+                      className={`list-group-item list-group-item-action ${selectedCategory === category.slug ? 'active' : ''}`}
+                      onClick={() => handleCategoryChange(category.slug)}
                     >
-                      {category}
+                      {category.name}
                     </button>
                   ))}
                 </div>
@@ -265,15 +281,20 @@ const Shop = () => {
               <div className="mb-4">
                 <h6>Brands</h6>
                 <div className="list-group list-group-flush">
+                  <button
+                    key="all-brands"
+                    className={`list-group-item list-group-item-action ${selectedBrand === 'All Brands' ? 'active' : ''}`}
+                    onClick={() => handleBrandChange('All Brands')}
+                  >
+                    All Brands
+                  </button>
                   {brands.map(brand => (
                     <button
-                      key={brand}
-                      className={`list-group-item list-group-item-action ${
-                        selectedBrand === brand ? 'active' : ''
-                      }`}
-                      onClick={() => handleBrandChange(brand)}
+                      key={brand.slug || brand.id || brand.name}
+                      className={`list-group-item list-group-item-action ${selectedBrand === brand.slug ? 'active' : ''}`}
+                      onClick={() => handleBrandChange(brand.slug)}
                     >
-                      {brand}
+                      {brand.name}
                     </button>
                   ))}
                 </div>
@@ -439,4 +460,4 @@ const Shop = () => {
   );
 };
 
-export default Shop; 
+export default Shop;

@@ -1,118 +1,40 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import ProductCard from '../components/products/ProductCard';
-import { getProducts as fetchapiProducts } from '../services/apiService';
-
-// Mock data for demo purposes
-const mockFeaturedProducts = [
-  {
-    id: 1,
-    name: 'Sodium Hydroxide',
-    description: 'High purity sodium hydroxide (NaOH) pellets, 99% pure. Used in soap making, cleaning agents, and pH adjustment.',
-    price: 24.99,
-    originalPrice: 29.99,
-    discount: 17,
-    category: 'Base Chemicals',
-    image: 'https://images.fineartamerica.com/images-medium-large/2-sodium-hydroxide-andrew-lambert-photography.jpg',
-    inStock: true,
-    hazardLevel: 'high'
-  },
-  {
-    id: 2,
-    name: 'Laboratory Glassware Set',
-    description: 'Complete set of borosilicate glass beakers, flasks, and cylinders for precision laboratory work.',
-    price: 89.99,
-    originalPrice: 89.99,
-    discount: 0,
-    category: 'Lab Equipment',
-    image: 'https://cdnb.artstation.com/p/marketplace/presentation_assets/000/712/265/large/file.jpg?1612610535',
-    inStock: true,
-    hazardLevel: 'low'
-  },
-  {
-    id: 3,
-    name: 'Hydrochloric Acid',
-    description: 'Reagent grade HCl solution (37%). For industrial cleaning, pH adjustment, and laboratory applications.',
-    price: 32.50,
-    originalPrice: 39.99,
-    discount: 19,
-    category: 'Acids',
-    image: 'https://www.carolina.com/images/product/large/867790.jpg',
-    inStock: true,
-    hazardLevel: 'high'
-  },
-  {
-    id: 4,
-    name: 'Digital pH Meter',
-    description: 'Professional grade digital pH meter with automatic calibration. Range: 0-14 pH with ±0.01 accuracy.',
-    price: 119.99,
-    originalPrice: 119.99,
-    discount: 0,
-    category: 'Instruments',
-    image: 'https://5.imimg.com/data5/UH/MR/JJ/SELLER-9058444/digital-ph-meter.jpg',
-    inStock: true,
-    hazardLevel: 'low'
-  }
-];
-
-const categories = [
-  {
-    id: 1,
-    name: 'Acids & Bases',
-    description: 'Foundation chemicals for laboratories and industries',
-    icon: 'flask',
-    image: 'https://media.geeksforgeeks.org/wp-content/uploads/20230129114326/Acids-Bases-and-Salts-(1)-768.png',
-  },
-  {
-    id: 2,
-    name: 'Lab Equipment',
-    description: 'Precision tools for scientific research',
-    icon: 'tools',
-    image: 'https://urduesl.com/wp-content/uploads/2023/08/common-laboratory-equipment.webp',
-  },
-  {
-    id: 3,
-    name: 'Safety Gear',
-    description: 'Protection for handling hazardous materials',
-    icon: 'shield',
-    image: 'https://cdn.safetyskills.com/wp-content/uploads/2018/04/14083512/AdobeStock_59227359.jpeg',
-  },
-  {
-    id: 4,
-    name: 'Solvents',
-    description: 'Pure solvents for various applications',
-    icon: 'droplet',
-    image: 'https://extractiongradesolvents.com/wp-content/uploads/2022/01/organic-solvents-what-are-they.png',
-  }
-];
+import { getProducts  ,getCategories } from '../services/apiService';
 
 const Home = () => {
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [products, setProducts] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchProducts1();
-    // In a real app, this would be an API call
-    const fetchProducts = () => {
-      setLoading(true);
-     
-        setFeaturedProducts(mockFeaturedProducts);
-        setLoading(false);
-    };
-
+    getapiCategories();
     fetchProducts();
   }, []);
 
-  const fetchProducts1 = async () => {
+    const getapiCategories = async () => {
     try {
       setLoading(true);
-      const products = await fetchapiProducts();
+      const categories = await getCategories();
+      console.log(JSON.stringify(categories));
+      setCategories(categories);
+      setLoading(false);
+    } catch (error) {
+      console.error('Error fetching products:', error);
+      setLoading(false);
+    }
+  };
+
+  const fetchProducts = async () => {
+    try {
+      setLoading(true);
+      const products = await getProducts({ featured: true });
       console.log(JSON.stringify(products));
       setProducts(products);
       setLoading(false);
-      const featuredProducts = products.filter((product) => product.featured_product);
-      setFeaturedProducts(featuredProducts);
+      setFeaturedProducts(products);
     } catch (error) {
       console.error('Error fetching products:', error);
       setLoading(false);
@@ -157,10 +79,10 @@ const Home = () => {
           <div className="row g-4">
             {categories.map(category => (
               <div key={category.id} className="col-md-6 col-lg-3">
-                <Link to={`/shop?category=${category.name}`} className="text-decoration-none">
+                <Link to={`/shop?category=${category.slug}`} className="text-decoration-none">
                   <div className="card h-100 shadow-sm border-0 hover-scale">
                     <img 
-                      src={category.image} 
+                      src={category.image}
                       className="card-img-top" 
                       alt={category.name} 
                       style={{ height: '180px', objectFit: 'cover' }}
@@ -209,31 +131,35 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Safety Banner */}
-      <section className="py-5 bg-warning">
-        <div className="container">
-          <div className="row align-items-center">
-            <div className="col-lg-6 mb-4 mb-lg-0">
-              <h2 className="fw-bold">Safety First</h2>
-              <p className="fs-5">
-                At ChemShop, we prioritize your safety. All our products come with detailed 
-                safety data sheets and handling instructions. We also offer a wide range of 
-                safety equipment to ensure your workplace remains hazard-free.
-              </p>
-              <Link to="/shop?category=Safety+Gear" className="btn btn-dark">
-                Shop Safety Equipment
-              </Link>
-            </div>
-            <div className="col-lg-6">
-              <img 
-                src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Lab_safety_glasses_and_gloves.jpg" 
-                alt="Safety Equipment" 
-                className="img-fluid rounded shadow"
-              />
-            </div>
+      {/* Special Category Banner */}
+{categories?.some(category => category.spl_category === true) && (() => {
+  const specialCategory = categories.find(cat => cat.spl_category === true);
+
+  return (
+    <section className="py-5 bg-warning">
+      <div className="container">
+        <div className="row align-items-center">
+          <div className="col-lg-6 mb-4 mb-lg-0">
+            <h2 className="fw-bold">{specialCategory?.notes || 'Safety First'}</h2>
+            <p className="fs-5">
+              {specialCategory?.description || 'Here our products are designed to ensure your satisfactions and safety while handling chemicals.'}
+            </p>
+            <Link to={`/shop?category=${encodeURIComponent(specialCategory?.slug || 'Safety Gear')}`} className="btn btn-dark">
+              Shop {specialCategory?.name || 'Safety Equipment'}
+            </Link>
+          </div>
+          <div className="col-lg-6">
+            <img 
+              src={specialCategory?.image}
+              alt={specialCategory?.name || "Safety Equipment"} 
+              className="img-fluid rounded shadow"
+            />
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+})()}
 
       {/* Newsletter & Testimonials */}
       <section className="py-5 bg-light">

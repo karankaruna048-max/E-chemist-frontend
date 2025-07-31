@@ -40,7 +40,7 @@ const Navbar = () => {
   // Categories for dropdown
   const categories = [
     { name: 'Acids', path: '/shop?category=Acids' },
-    { name: 'Base Chemicals', path: '/shop?category=Base+Chemicals' },
+    { name: 'Base', path: '/shop?category=Bases' },
     { name: 'Solvents', path: '/shop?category=Solvents' },
     { name: 'Lab Equipment', path: '/shop?category=Lab+Equipment' },
     { name: 'Instruments', path: '/shop?category=Instruments' },

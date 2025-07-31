@@ -46,7 +46,7 @@ const NotFound = () => {
             <div className="d-flex flex-wrap justify-content-center gap-2 mt-3">
               <Link to="/shop" className="btn btn-sm btn-outline-secondary">Shop</Link>
               <Link to="/shop?category=Acids" className="btn btn-sm btn-outline-secondary">Acids</Link>
-              <Link to="/shop?category=Base+Chemicals" className="btn btn-sm btn-outline-secondary">Base Chemicals</Link>
+              <Link to="/shop?category=Bases" className="btn btn-sm btn-outline-secondary">Bases</Link>
               <Link to="/shop?category=Lab+Equipment" className="btn btn-sm btn-outline-secondary">Lab Equipment</Link>
               <Link to="/shop?category=Safety+Gear" className="btn btn-sm btn-outline-secondary">Safety Gear</Link>
               <Link to="/about" className="btn btn-sm btn-outline-secondary">About Us</Link>

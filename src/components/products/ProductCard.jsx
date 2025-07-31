@@ -21,7 +21,7 @@ const ProductCard = ({ product }) => {
     <div className="card h-100 shadow-sm">
       {/* Product image with safety label */}
       <div className="position-relative">
-        <Link to={`/product/${product.id}`}>
+        <Link to={`/product/${product.slug}`}>
           <img 
             src={product.image} 
             className="card-img-top" 
@@ -51,7 +51,7 @@ const ProductCard = ({ product }) => {
       <div className="card-body d-flex flex-column">
         <div className="d-flex justify-content-between align-items-start mb-2">
           <Link 
-            to={`/product/${product.id}`} 
+            to={`/product/${product.slug}`} 
             className="text-decoration-none"
           >
             <h5 className="card-title text-primary mb-0">{product.name}</h5>
