@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { getProducts ,getBrands,getCategories } from '../services/apiService';
 import ProductCard from '../components/products/ProductCard';
+import { get } from '../services/api/method';
 
 
 const Shop = () => {
@@ -23,7 +24,10 @@ const Shop = () => {
   const productsPerPage = 6;
 
   // Initialize filters from URL parameters
-  useEffect(() => {
+  useEffect( () => {
+    // alert('Fetching products...');
+    // const newproduct = await getProducts(searchParams);
+    // alert(JSON.stringify(newproduct));
     const category = searchParams.get('category') || 'All Categories';
     const brand = searchParams.get('brand') || 'All Brands';
     const search = searchParams.get('search') || '';
@@ -67,35 +71,74 @@ const Shop = () => {
 
   // Apply filters and sorting
   useEffect(() => {
-    if (products.length === 0) return;
 
-    let filtered = [...products];
+let queryParams = new URLSearchParams();
 
-    // Category filter
-    if (selectedCategory !== 'All Categories') {
-      filtered = filtered.filter(product => product.category === selectedCategory);
-    }
+if (selectedCategory && selectedCategory !== 'All Categories') {
+  queryParams.set('category', selectedCategory);
+}
+if (selectedBrand && selectedBrand !== 'All Brands') {
+  queryParams.set('brand', selectedBrand);
+}
+if (searchTerm) {
+  queryParams.set('search', searchTerm);
+}
 
-    // Brand filter
-    if (selectedBrand !== 'All Brands') {
-      filtered = filtered.filter(product => product.brand === selectedBrand);
-    }
+// Convert URLSearchParams to a plain object
+const paramsObject = {};
+for (const [key, value] of queryParams.entries()) {
+  paramsObject[key] = value;
+}
 
-    // Price range filter
-    filtered = filtered.filter(
-      product => product.price >= priceRange[0] && product.price <= priceRange[1]
-    );
+// Fetch products with the current filters
+const fetchFilteredProducts = async () => {
+  setLoading(true);
+  try {
+    const filteredProducts = await getProducts(paramsObject);
+    setFilteredProducts(filteredProducts);
+  } catch (error) {
+    console.error('Error fetching filtered products:', error);
+  } finally {
+    setLoading(false);
+  }
+};
 
-    // Search term
-    if (searchTerm) {
-      const term = searchTerm.toLowerCase();
-      filtered = filtered.filter(
-        product => 
-          product.name.toLowerCase().includes(term) || 
-          product.description.toLowerCase().includes(term) ||
-          product.category.toLowerCase().includes(term)
-      );
-    }
+// Call the function to fetch filtered products
+if (Object.keys(paramsObject).length > 0) {
+  fetchFilteredProducts();
+}
+
+if (products.length === 0) return;
+
+
+let filtered = [...products];
+
+// Filter by category
+if (selectedCategory && selectedCategory !== 'All Categories') {
+  filtered = filtered.filter(product => product.category === selectedCategory);
+}
+
+// Filter by brand
+if (selectedBrand && selectedBrand !== 'All Brands') {
+  filtered = filtered.filter(product => product.brand === selectedBrand);
+}
+
+// Filter by price
+filtered = filtered.filter(
+  product => product.price >= priceRange[0] && product.price <= priceRange[1]
+);
+
+// Filter by search term
+if (searchTerm) {
+  const term = searchTerm.toLowerCase();
+  filtered = filtered.filter(
+    product =>
+      product.name.toLowerCase().includes(term) ||
+      product.description.toLowerCase().includes(term) ||
+      product.category.toLowerCase().includes(term)
+  );
+}
+
 
     // Sorting
     switch (sortBy) {
@@ -118,7 +161,6 @@ const Shop = () => {
         // Do nothing, keep original order
         break;
     }
-
     setFilteredProducts(filtered);
   }, [products, selectedCategory, selectedBrand, priceRange, searchTerm, sortBy]);
 
