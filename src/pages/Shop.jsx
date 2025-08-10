@@ -173,7 +173,7 @@ let filtered = [...products];
 
   // Update URL with filter parameters
   const updateFilters = (filters) => {
-    alert('Updating filters with: ' + JSON.stringify(filters));
+   // alert('Updating filters with: ' + JSON.stringify(filters));
     // Create new search params object
     const newParams = {};
     
@@ -228,11 +228,8 @@ let filtered = [...products];
   };
 
   const handlePriceChange = (range) => {
-    alert(`Price range changed to: ${range}`);
     setPriceRange(range);
-    alert(`Price range updated: ${currentPage}`);
     setCurrentPage(1);
-    alert(`Updating filters with price range: ${currentPage}`);
     // Price range is not included in URL for simplicity
   };
 
