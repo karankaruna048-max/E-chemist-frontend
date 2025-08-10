@@ -84,6 +84,13 @@ if (searchTerm) {
   queryParams.set('search', searchTerm);
 }
 
+if (sortBy && sortBy !== 'featured') {
+  queryParams.set('sortBy', sortBy);
+}
+if(sortBy == 'featured') {
+  queryParams.set('featured', true);
+}
+
 // Convert URLSearchParams to a plain object
 const paramsObject = {};
 for (const [key, value] of queryParams.entries()) {
@@ -114,58 +121,59 @@ if (products.length === 0) return;
 let filtered = [...products];
 
 // Filter by category
-if (selectedCategory && selectedCategory !== 'All Categories') {
-  filtered = filtered.filter(product => product.category === selectedCategory);
-}
+// if (selectedCategory && selectedCategory !== 'All Categories') {
+//   filtered = filtered.filter(product => product.category === selectedCategory);
+// }
 
 // Filter by brand
-if (selectedBrand && selectedBrand !== 'All Brands') {
-  filtered = filtered.filter(product => product.brand === selectedBrand);
-}
+// if (selectedBrand && selectedBrand !== 'All Brands') {
+//   filtered = filtered.filter(product => product.brand === selectedBrand);
+// }
 
 // Filter by price
-filtered = filtered.filter(
-  product => product.price >= priceRange[0] && product.price <= priceRange[1]
-);
+// filtered = filtered.filter(
+//   product => product.price >= priceRange[0] && product.price <= priceRange[1]
+// );
 
 // Filter by search term
-if (searchTerm) {
-  const term = searchTerm.toLowerCase();
-  filtered = filtered.filter(
-    product =>
-      product.name.toLowerCase().includes(term) ||
-      product.description.toLowerCase().includes(term) ||
-      product.category.toLowerCase().includes(term)
-  );
-}
+// if (searchTerm) {
+//   const term = searchTerm.toLowerCase();
+//   filtered = filtered.filter(
+//     product =>
+//       product.name.toLowerCase().includes(term) ||
+//       product.description.toLowerCase().includes(term) ||
+//       product.category.toLowerCase().includes(term)
+//   );
+// }
 
 
     // Sorting
-    switch (sortBy) {
-      case 'price-low-high':
-        filtered.sort((a, b) => a.price - b.price);
-        break;
-      case 'price-high-low':
-        filtered.sort((a, b) => b.price - a.price);
-        break;
-      case 'name-a-z':
-        filtered.sort((a, b) => a.name.localeCompare(b.name));
-        break;
-      case 'name-z-a':
-        filtered.sort((a, b) => b.name.localeCompare(a.name));
-        break;
-      case 'discount':
-        filtered.sort((a, b) => b.discount - a.discount);
-        break;
-      default: // 'featured' or any other value
-        // Do nothing, keep original order
-        break;
-    }
+    // switch (sortBy) {
+    //   case 'low-high':
+    //     filtered.sort((a, b) => a.price - b.price);
+    //     break;
+    //   case 'high-low':
+    //     filtered.sort((a, b) => b.price - a.price);
+    //     break;
+    //   case 'ASC':
+    //     filtered.sort((a, b) => a.name.localeCompare(b.name));
+    //     break;
+    //   case 'DESC':
+    //     filtered.sort((a, b) => b.name.localeCompare(a.name));
+    //     break;
+    //   case 'discount':
+    //     filtered.sort((a, b) => b.discount - a.discount);
+    //     break;
+    //   default: // 'featured' or any other value
+    //     // Do nothing, keep original order
+    //     break;
+    // }
     setFilteredProducts(filtered);
   }, [products, selectedCategory, selectedBrand, priceRange, searchTerm, sortBy]);
 
   // Update URL with filter parameters
   const updateFilters = (filters) => {
+    alert('Updating filters with: ' + JSON.stringify(filters));
     // Create new search params object
     const newParams = {};
     
@@ -178,7 +186,7 @@ if (searchTerm) {
       newParams.brand = filters.brand;
     }
     
-    if (filters.sort && filters.sort !== 'featured') {
+    if (filters.sort ) {
       newParams.sort = filters.sort;
     }
     
@@ -220,8 +228,11 @@ if (searchTerm) {
   };
 
   const handlePriceChange = (range) => {
+    alert(`Price range changed to: ${range}`);
     setPriceRange(range);
+    alert(`Price range updated: ${currentPage}`);
     setCurrentPage(1);
+    alert(`Updating filters with price range: ${currentPage}`);
     // Price range is not included in URL for simplicity
   };
 
@@ -418,10 +429,10 @@ if (searchTerm) {
                 onChange={handleSortChange}
               >
                 <option value="featured">Featured</option>
-                <option value="price-low-high">Price: Low to High</option>
-                <option value="price-high-low">Price: High to Low</option>
-                <option value="name-a-z">Name: A to Z</option>
-                <option value="name-z-a">Name: Z to A</option>
+                <option value="low-high">Price: Low to High</option>
+                <option value="high-low">Price: High to Low</option>
+                <option value="ASC">Name: A to Z</option>
+                <option value="DESC">Name: Z to A</option>
                 <option value="discount">Discount</option>
               </select>
             </div>
