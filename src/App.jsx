@@ -20,7 +20,7 @@ import NotFound from './pages/NotFound';
 // Context
 import { CartProvider } from './contexts/CartContext';
 
-function App() {
+function App() { 
   return (
     <Router>
       <CartProvider>
